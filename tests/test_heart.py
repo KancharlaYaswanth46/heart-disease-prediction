@@ -48,5 +48,4 @@ def test_app_prediction_matches_model(app):
     risk = pipe.predict_proba(pd.DataFrame([patient], columns=FEATURES))[0, 1]
     shown = {m.label: m.value for m in app.metric}
     assert shown["Model confidence"] == f"{max(risk, 1 - risk):.0%}"
-    assert shown["Prediction"] == ("Heart disease likely" if risk >= .5
-                                   else "Heart disease unlikely")
+    assert shown["Heart disease"] == ("Likely" if risk >= .5 else "Unlikely")

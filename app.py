@@ -67,8 +67,8 @@ with predict_tab:
         risk = float(model["pipeline"].predict_proba(row)[0, 1])
         positive = risk >= 0.5
         left, right = st.columns(2)
-        left.metric("Prediction", "Heart disease likely" if positive
-                    else "Heart disease unlikely")
+        # Short values: long ones are cut off on phones.
+        left.metric("Heart disease", "Likely" if positive else "Unlikely")
         right.metric("Model confidence", f"{max(risk, 1 - risk):.0%}")
         st.progress(risk, text=f"Estimated probability of heart disease: {risk:.0%}")
         st.caption(f"Model: {model['name']}. 50% or more counts as likely.")

@@ -3,6 +3,8 @@
 Predicts whether a patient has heart disease from 13 clinical features, with a
 Streamlit app for entering a patient and seeing the predicted probability.
 
+**Live app:** https://heart-disease-uci-cleveland.streamlit.app
+
 Student project. Not a medical device; do not use it for diagnosis.
 
 ## Run it
